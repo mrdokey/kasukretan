@@ -1,0 +1,40 @@
+{
+  "packageId": "id.my.mrdsolution.kasukretan.twa",
+  "host": "app.kasukretan.my.id",
+  "name": "Kasukretan System",
+  "launcherName": "Kasukretan",
+  "display": "standalone",
+  "themeColor": "#0284C7",
+  "navigationColor": "#0F172A",
+  "navigationColorDark": "#0F172A",
+  "backgroundColor": "#0F172A",
+  "enableNotifications": true,
+  "startUrl": "/login",
+  "iconUrl": "https://app.kasukretan.my.id/kasukretan.png",
+  "maskableIconUrl": "https://app.kasukretan.my.id/kasukretan.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "kasukretan"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://app.kasukretan.my.id/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://app.kasukretan.my.id/",
+  "minSdkVersion": 21,
+  "orientation": "portrait"
+}

@@ -1,0 +1,65 @@
+name: Build Kasukretan TWA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Generate Keystore Baru (30 tahun)
+        env:
+          KEY_PASS: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
+        run: |
+          if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android.keystore
+          else
+            keytool -genkeypair -v \
+              -keystore android.keystore \
+              -alias kasukretan \
+              -keyalg RSA -keysize 2048 \
+              -validity 10950 \
+              -storepass "$KEY_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=Kasukretan System, OU=MRD Digital Solution, O=MRD Digital Solution, L=Tabanan, ST=Bali, C=ID"
+          fi
+          echo "=== SHA256 FINGERPRINT (untuk assetlinks.json) ==="
+          keytool -list -v -keystore android.keystore -alias kasukretan -storepass "$KEY_PASS" | grep "SHA256:"
+
+      - name: Update & Build TWA (Target SDK 36)
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
+        run: |
+          yes | bubblewrap update --skipVersionUpgrade
+          yes | bubblewrap build
+
+      - name: Upload AAB, APK & Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: kasukretan-release
+          path: |
+            app-release-bundle.aab
+            app-release-signed.apk
+            android.keystore
+          retention-days: 30
