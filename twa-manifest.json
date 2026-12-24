@@ -35,6 +35,6 @@
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://app.kasukretan.my.id/",
-  "minSdkVersion": 21,
+  "minSdkVersion": 24,
   "orientation": "portrait"
 }

@@ -51,6 +51,7 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
         run: |
+          unset ANDROID_SDK_ROOT
           yes | bubblewrap update --skipVersionUpgrade
           yes | bubblewrap build
 
