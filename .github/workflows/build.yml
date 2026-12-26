@@ -52,9 +52,9 @@ jobs:
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'Kasukretan2026!' }}
         run: |
           unset ANDROID_SDK_ROOT
-          yes | bubblewrap update --skipVersionUpgrade
-          find $(npm root -g)/@bubblewrap -type f -name "*.js" -exec sed -i "s/maxBuffer:[[:space:]]*[0-9* ]*/maxBuffer: 1024 * 1024 * 50/g" {} +
-          yes | bubblewrap build --skipPwaValidation || bubblewrap build --skipPwaValidation
+          yes | head -n 50 | bubblewrap update --skipVersionUpgrade
+          find $(npm root -g)/@bubblewrap -type f -name "*.js" -exec sed -i "s/maxBuffer:[[:space:]]*[0-9][0-9* ]*/maxBuffer: 1024 * 1024 * 50/g" {} +
+          yes | head -n 50 | bubblewrap build --skipPwaValidation || bubblewrap build --skipPwaValidation
 
       - name: Upload AAB, APK & Keystore
         uses: actions/upload-artifact@v4
