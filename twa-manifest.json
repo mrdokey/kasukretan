@@ -11,14 +11,14 @@
   "enableNotifications": true,
   "startUrl": "/login",
   "iconUrl": "https://app.kasukretan.my.id/kasukretan.png",
-  "maskableIconUrl": "https://app.kasukretan.my.id/kasukretan.png",
+  "maskableIconUrl": "https://app.kasukretan.my.id/kasukretan-launcher.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "kasukretan"
   },
-  "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionName": "1.0.1",
+  "appVersionCode": 2,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://app.kasukretan.my.id/manifest.json",
