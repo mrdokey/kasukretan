@@ -53,7 +53,7 @@ jobs:
         run: |
           unset ANDROID_SDK_ROOT
           yes | bubblewrap update --skipVersionUpgrade
-          find $(npm root -g)/@bubblewrap -name "*.js" -exec sed -i "s/maxBuffer:[[:space:]]*[0-9* ]*/maxBuffer: 1024 * 1024 * 50/g" {} +
+          find $(npm root -g)/@bubblewrap -type f -name "*.js" -exec sed -i "s/maxBuffer:[[:space:]]*[0-9* ]*/maxBuffer: 1024 * 1024 * 50/g" {} +
           yes | bubblewrap build --skipPwaValidation || bubblewrap build --skipPwaValidation
 
       - name: Upload AAB, APK & Keystore
